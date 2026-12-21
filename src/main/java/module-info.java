@@ -12,4 +12,6 @@ module md.project.expensetracker {
 
     opens md.project.expensetracker to javafx.fxml;
     exports md.project.expensetracker;
+    exports md.project.expensetracker.app;
+    opens md.project.expensetracker.app to javafx.fxml;
 }

@@ -1,4 +1,4 @@
-package md.project.expensetracker;
+package md.project.expensetracker.app;
 
 import javafx.application.Application;
 
