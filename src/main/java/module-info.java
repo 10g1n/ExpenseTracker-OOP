@@ -9,6 +9,9 @@ module md.project.expensetracker {
     requires org.kordamp.ikonli.javafx;
     requires org.kordamp.bootstrapfx.core;
     requires eu.hansolo.tilesfx;
+    requires java.sql;
+    requires static lombok;
+    requires jbcrypt;
 
     opens md.project.expensetracker to javafx.fxml;
     exports md.project.expensetracker;
