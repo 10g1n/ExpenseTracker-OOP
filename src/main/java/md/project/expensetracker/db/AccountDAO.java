@@ -15,14 +15,14 @@ import java.util.UUID;
 @Slf4j
 public class AccountDAO {
     public void save(Account account) {
-        String query = "INSERT INTO accounts (account_id, username, email, password, created_at, currency) VALUES (?, ?, ?, ?, ?, ?, ?)";
+        String query = "INSERT INTO accounts (account_id, username, email, password, created_at, currency) VALUES (?, ?, ?, ?, ?, ?)";
 
         try (PreparedStatement statement = DataBaseConnector.getConnection().prepareStatement(query)) {
             statement.setString(1, account.getAccountId().toString());
             statement.setString(2, account.getUsername());
             statement.setString(3, account.getEmail());
             statement.setString(4, BCrypt.hashpw(account.getPassword(), BCrypt.gensalt()));
-            statement.setDate(5, (Date) account.getCreatedAt());
+            statement.setDate(5, Date.valueOf(account.getCreatedAt()));
             statement.setString(6, account.getCurrency().toString());
 
             statement.executeUpdate();
@@ -31,28 +31,43 @@ public class AccountDAO {
         }
     }
 
-    public Account findByEmail(String email) {
-        String query = "SELECT * FROM accounts WHERE email = ?";
+    public Account findByUsername(String username) {
+        String query = "SELECT * FROM accounts WHERE username = ?";
 
         try (PreparedStatement statement = DataBaseConnector.getConnection().prepareStatement(query)) {
-            statement.setString(1, email);
+            statement.setString(1, username);
 
             try (ResultSet rs = statement.executeQuery()) {
                 if (rs.next()) {
                     return Account.builder()
-                            .email(email)
+                            .email(rs.getString("email"))
                             .accountId(UUID.fromString(rs.getString("account_id")))
                             .password(rs.getString("password"))
-                            .username(rs.getString("username"))
-                            .createdAt(rs.getDate("created_at"))
+                            .username(username)
+                            .createdAt(rs.getDate("created_at").toLocalDate())
                             .currency(Currency.valueOf(rs.getString("currency")))
                             .build();
                 }
             }
         } catch (SQLException e) {
-            log.error("Error finding account by email: {}", e.getMessage());
+            log.error("Error finding account by username: {}", e.getMessage());
         }
 
         return null;
+    }
+
+    public boolean doesUsernameExist(String username) {
+        String query = "SELECT 1 FROM accounts WHERE username = ? LIMIT 1";
+
+        try (PreparedStatement stmt = DataBaseConnector.getConnection().prepareStatement(query)) {
+            stmt.setString(1, username);
+
+            ResultSet set = stmt.executeQuery();
+
+            return set.next();
+        } catch (SQLException e) {
+            log.error("Error finding account by username: {}", e.getMessage());
+            return false;
+        }
     }
 }

@@ -1,13 +1,36 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import javafx.scene.*?>
 <?import javafx.scene.control.*?>
 <?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
 
-
-<AnchorPane prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="md.project.expensetracker.controller.LoginController">
-   <children>
-      <TextField layoutX="220.0" layoutY="79.0" promptText="email or username" />
-      <PasswordField layoutX="220.0" layoutY="162.0" promptText="password" />
-      <Button alignment="CENTER" layoutX="273.0" layoutY="267.0" mnemonicParsing="false" text="Login" textAlignment="CENTER" textFill="RED" />
-   </children>
+<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #131614;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="md.project.expensetracker.controller.LoginController">
+   <TextField fx:id="usernameField" layoutX="194.0" layoutY="122.0" prefHeight="26.0" prefWidth="213.0" promptText="username" style="-fx-background-color: #0A1F1F; -fx-text-fill: white;" />
+   <PasswordField fx:id="passwordField" layoutX="193.0" layoutY="187.0" prefHeight="26.0" prefWidth="213.0" promptText="password" style="-fx-background-color: #0A1F1F; -fx-text-fill: white;" />
+   <Button fx:id="signupButton" alignment="CENTER" layoutX="340.0" layoutY="302.0" mnemonicParsing="false" onAction="#signup" prefHeight="26.0" prefWidth="65.0" style="-fx-background-color: #37A9A9;" text="Sign Up" textAlignment="CENTER" textFill="WHITE">
+      <cursor>
+         <Cursor fx:constant="HAND" />
+      </cursor>
+   </Button>
+   <Button fx:id="loginButton" alignment="CENTER" layoutX="192.0" layoutY="302.0" mnemonicParsing="false" onAction="#login" prefHeight="26.0" prefWidth="65.0" style="-fx-background-color: #37A9A9;" text="Log In" textAlignment="CENTER" textFill="WHITE">
+      <cursor>
+         <Cursor fx:constant="HAND" />
+      </cursor>
+      <font>
+         <Font name="System Bold Italic" size="13.0" />
+      </font>
+   </Button>
+   <Label layoutX="293.0" layoutY="306.0" text="or" textAlignment="CENTER" textFill="WHITE">
+      <font>
+         <Font size="15.0" />
+      </font>
+   </Label>
+   <Label alignment="CENTER" contentDisplay="CENTER" layoutX="211.0" layoutY="32.0" text="ExpenseTracker" textAlignment="CENTER" textFill="#3bb8ba">
+      <font>
+         <Font name="System Bold" size="26.0" />
+      </font>
+   </Label>
+   <Label fx:id="usernameErrorLabel" layoutX="196.0" layoutY="156.0" textFill="#ff5a5a" />
+   <Label fx:id="passwordErrorLabel" layoutX="196.0" layoutY="219.0" textFill="#ff5a5a" />
 </AnchorPane>

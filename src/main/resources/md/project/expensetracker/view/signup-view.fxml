@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane prefHeight="400.0" prefWidth="600.0" style="-fx-background-color: #131614;" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="md.project.expensetracker.controller.SignupController">
+   <children>
+      <Button layoutX="273.0" fx:id="signUpButton" layoutY="315.0" mnemonicParsing="false" onAction="#signup" style="-fx-background-color: #37A9A9;" text="Sign Up" textFill="WHITE" />
+      <TextField layoutX="220.0" fx:id="usernameField" layoutY="94.0" promptText="username" style="-fx-background-color: #0A1F1F; -fx-text-fill: white;" />
+      <TextField layoutX="221.0" fx:id="emailField" layoutY="157.0" promptText="email" style="-fx-background-color: #0A1F1F; -fx-text-fill: white;" />
+      <PasswordField layoutX="220.0" fx:id="passwordField" layoutY="212.0" promptText="password" style="-fx-background-color: #0A1F1F; -fx-text-fill: white;" />
+      <ComboBox fx:id="currencies" layoutX="225.0" layoutY="259.0" prefWidth="150.0" promptText="Select currency" style="-fx-background-color: #0A1F1F; -fx-text-fill: white;" />
+   </children>
+</AnchorPane>

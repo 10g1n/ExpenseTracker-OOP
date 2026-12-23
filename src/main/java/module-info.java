@@ -2,6 +2,8 @@ module md.project.expensetracker {
     requires javafx.controls;
     requires javafx.fxml;
     requires javafx.web;
+    requires org.slf4j;
+
 
     requires org.controlsfx.controls;
     requires com.dlsc.formsfx;
@@ -13,8 +15,12 @@ module md.project.expensetracker {
     requires static lombok;
     requires jbcrypt;
 
-    opens md.project.expensetracker to javafx.fxml;
-    exports md.project.expensetracker;
-    exports md.project.expensetracker.app;
     opens md.project.expensetracker.app to javafx.fxml;
+    exports md.project.expensetracker.app;
+
+    opens md.project.expensetracker.controller to javafx.fxml;
+    exports md.project.expensetracker.controller;
+
+    opens md.project.expensetracker.model to javafx.base;
+    exports md.project.expensetracker.model;
 }

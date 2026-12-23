@@ -5,7 +5,7 @@ import lombok.Builder;
 import lombok.Data;
 import lombok.NoArgsConstructor;
 
-import java.util.Date;
+import java.time.LocalDate;
 import java.util.UUID;
 
 @Builder
@@ -17,6 +17,6 @@ public class Account {
     private String username;
     private String email;
     private String password;
-    private Date createdAt;
+    private LocalDate createdAt;
     private Currency currency;
 }
