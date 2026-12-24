@@ -69,11 +69,8 @@ public class LoginController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/md/project/expensetracker/view/main-view.fxml"));
             root = loader.load();
 
-//                MainPageController mainController = loader.getController();
-
-//                mainController.setUserData(DataBaseConnector.getNameByUserName(userName));
-//
-//                mainController.setTransactionInfo(userName);
+            MainPageController mainController = loader.getController();
+            mainController.setAccount(account);
 
             stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
             scene = new Scene(root);
