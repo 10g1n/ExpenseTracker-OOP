@@ -12,8 +12,8 @@ import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.stage.Stage;
 import md.project.expensetracker.db.AccountDAO;
+import md.project.expensetracker.exceptions.AuthenticationException;
 import md.project.expensetracker.model.Account;
-import org.mindrot.jbcrypt.BCrypt;
 
 import java.io.IOException;
 
@@ -57,14 +57,8 @@ public class LoginController {
             return;
         }
 
-        Account account = accountDAO.findByUsername(username);
-
-        if (account == null) {
-            usernameErrorLabel.setText("Username not found!");
-            return;
-        }
-
-        if (BCrypt.checkpw(passwordField.getText(), account.getPassword())) {
+        try {
+            Account account = accountDAO.findByUsername(username);
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/md/project/expensetracker/view/main-view.fxml"));
             root = loader.load();
@@ -77,8 +71,8 @@ public class LoginController {
             stage.setScene(scene);
             stage.centerOnScreen();
             stage.show();
-        } else {
-            passwordErrorLabel.setText("Wrong password!");
+        } catch (AuthenticationException ex) {
+            passwordErrorLabel.setText(ex.getMessage());
         }
     }
 

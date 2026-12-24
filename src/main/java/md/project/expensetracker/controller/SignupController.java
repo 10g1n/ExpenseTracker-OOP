@@ -10,6 +10,7 @@ import javafx.scene.control.*;
 import javafx.stage.Stage;
 import lombok.extern.slf4j.Slf4j;
 import md.project.expensetracker.db.AccountDAO;
+import md.project.expensetracker.exceptions.UsernameAlreadyTakenException;
 import md.project.expensetracker.model.Account;
 import md.project.expensetracker.model.Currency;
 
@@ -45,6 +46,8 @@ public class SignupController {
     }
 
     public void signup(ActionEvent e) {
+        errorLabel.setText("");
+
         String username = usernameField.getText() == null ? "" : usernameField.getText().trim();
         String password = passwordField.getText() == null ? "" : passwordField.getText();
         String email = emailField.getText() == null ? "" : emailField.getText().trim();
@@ -73,17 +76,26 @@ public class SignupController {
                 .currency(currencies.getValue())
                 .build();
 
-        accountDAO.save(newAccount);
-
         try {
-            Parent root = FXMLLoader.load(Objects.requireNonNull(getClass().getResource("/md/project/expensetracker/view/main-view.fxml")));
+            accountDAO.save(newAccount);
+
+            FXMLLoader loader = new FXMLLoader(
+                    Objects.requireNonNull(getClass().getResource("/md/project/expensetracker/view/main-view.fxml"))
+            );
+            Parent root = loader.load();
+
+            MainPageController mainController = loader.getController();
+            mainController.setAccount(newAccount);
+
             Stage stage = new Stage();
             stage.setScene(new Scene(root));
             stage.centerOnScreen();
             stage.show();
 
-            Stage signUpStage = (Stage) ((Node) e.getSource()).getScene().getWindow(); // these two lines close the current stage after the user signs up
+            Stage signUpStage = (Stage) ((Node) e.getSource()).getScene().getWindow();
             signUpStage.close();
+        } catch (UsernameAlreadyTakenException ex) {
+            errorLabel.setText(ex.getMessage());
         } catch (IOException ex) {
             log.error(ex.getMessage());
         }

@@ -1,6 +1,8 @@
 package md.project.expensetracker.db;
 
 import lombok.extern.slf4j.Slf4j;
+import md.project.expensetracker.exceptions.AuthenticationException;
+import md.project.expensetracker.exceptions.UsernameAlreadyTakenException;
 import md.project.expensetracker.model.Account;
 import md.project.expensetracker.model.Currency;
 import org.mindrot.jbcrypt.BCrypt;
@@ -15,6 +17,10 @@ import java.util.UUID;
 @Slf4j
 public class AccountDAO {
     public void save(Account account) {
+        if (doesUsernameExist(account.getUsername())) {
+            throw new UsernameAlreadyTakenException("Username already taken");
+        }
+
         String query = "INSERT INTO accounts (account_id, username, email, password, created_at, currency) VALUES (?, ?, ?, ?, ?, ?)";
 
         try (PreparedStatement statement = DataBaseConnector.getConnection().prepareStatement(query)) {
@@ -69,5 +75,15 @@ public class AccountDAO {
             log.error("Error finding account by username: {}", e.getMessage());
             return false;
         }
+    }
+
+    public Account authenticate(String username, String password) {
+        Account account = findByUsername(username);
+
+        if (account == null || !BCrypt.checkpw(password, account.getPassword())) {
+            throw new AuthenticationException("Invalid username or password!");
+        }
+
+        return account;
     }
 }
