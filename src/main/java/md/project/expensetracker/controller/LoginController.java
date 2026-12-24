@@ -58,7 +58,7 @@ public class LoginController {
         }
 
         try {
-            Account account = accountDAO.findByUsername(username);
+            Account account = accountDAO.authenticate(username, password);
 
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/md/project/expensetracker/view/main-view.fxml"));
             root = loader.load();

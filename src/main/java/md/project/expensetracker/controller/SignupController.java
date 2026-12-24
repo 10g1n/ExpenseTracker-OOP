@@ -28,7 +28,11 @@ public class SignupController {
     @FXML
     TextField emailField;
     @FXML
-    Label errorLabel;
+    Label usernameErrorLabel;
+    @FXML
+    Label passwordErrorLabel;
+    @FXML
+    Label emailErrorLabel;
     @FXML
     Button signUpButton;
     @FXML
@@ -46,24 +50,26 @@ public class SignupController {
     }
 
     public void signup(ActionEvent e) {
-        errorLabel.setText("");
+        usernameErrorLabel.setText("");
+        passwordErrorLabel.setText("");
+        emailErrorLabel.setText("");
 
         String username = usernameField.getText() == null ? "" : usernameField.getText().trim();
         String password = passwordField.getText() == null ? "" : passwordField.getText();
         String email = emailField.getText() == null ? "" : emailField.getText().trim();
 
         if (username.isEmpty()) {
-            errorLabel.setText("Enter your username!");
+            usernameErrorLabel.setText("Enter your username!");
             return;
         }
 
         if (password.isEmpty()) {
-            errorLabel.setText("Enter your password!");
+            passwordErrorLabel.setText("Enter your password!");
             return;
         }
 
         if (email.isEmpty()) {
-            errorLabel.setText("Enter your email!");
+            emailErrorLabel.setText("Enter your email!");
             return;
         }
 
@@ -95,7 +101,7 @@ public class SignupController {
             Stage signUpStage = (Stage) ((Node) e.getSource()).getScene().getWindow();
             signUpStage.close();
         } catch (UsernameAlreadyTakenException ex) {
-            errorLabel.setText(ex.getMessage());
+            usernameErrorLabel.setText(ex.getMessage());
         } catch (IOException ex) {
             log.error(ex.getMessage());
         }
