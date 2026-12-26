@@ -17,7 +17,7 @@ import java.util.UUID;
 @Slf4j
 public class AccountDAO {
     public void save(Account account) {
-        if (doesUsernameExist(account.getUsername())) {
+        if (findByUsername(account.getUsername()) != null) {
             throw new UsernameAlreadyTakenException("Username already taken");
         }
 
@@ -62,20 +62,20 @@ public class AccountDAO {
         return null;
     }
 
-    public boolean doesUsernameExist(String username) {
-        String query = "SELECT 1 FROM accounts WHERE username = ? LIMIT 1";
-
-        try (PreparedStatement stmt = DataBaseConnector.getConnection().prepareStatement(query)) {
-            stmt.setString(1, username);
-
-            ResultSet set = stmt.executeQuery();
-
-            return set.next();
-        } catch (SQLException e) {
-            log.error("Error finding account by username: {}", e.getMessage());
-            return false;
-        }
-    }
+//    public boolean doesUsernameExist(String username) {
+//        String query = "SELECT 1 FROM accounts WHERE username = ? LIMIT 1";
+//
+//        try (PreparedStatement stmt = DataBaseConnector.getConnection().prepareStatement(query)) {
+//            stmt.setString(1, username);
+//
+//            ResultSet set = stmt.executeQuery();
+//
+//            return set.next();
+//        } catch (SQLException e) {
+//            log.error("Error finding account by username: {}", e.getMessage());
+//            return false;
+//        }
+//    }
 
     public Account authenticate(String username, String password) {
         Account account = findByUsername(username);
