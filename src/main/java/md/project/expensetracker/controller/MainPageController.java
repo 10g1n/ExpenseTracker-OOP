@@ -1,21 +1,125 @@
 package md.project.expensetracker.controller;
 
+import javafx.collections.FXCollections;
+import javafx.fxml.FXML;
+import javafx.scene.control.Alert;
+import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
+import javafx.scene.control.DatePicker;
+import javafx.scene.control.TableColumn;
+import javafx.scene.control.TableView;
+import javafx.scene.control.TextField;
+import javafx.scene.control.cell.PropertyValueFactory;
 import md.project.expensetracker.db.TransactionDAO;
 import md.project.expensetracker.model.Account;
+import md.project.expensetracker.model.Category;
 import md.project.expensetracker.model.Transaction;
+import md.project.expensetracker.model.TransactionType;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
 import java.util.List;
+import java.util.UUID;
 
 public class MainPageController {
     private Account currAccount;
     private final TransactionDAO transactionDAO = new TransactionDAO();
 
+    @FXML
+    private TableView<Transaction> transactionsTable;
+    @FXML
+    private TableColumn<Transaction, LocalDate> dateColumn;
+    @FXML
+    private TableColumn<Transaction, TransactionType> typeColumn;
+    @FXML
+    private TableColumn<Transaction, Category> categoryColumn;
+    @FXML
+    private TableColumn<Transaction, BigDecimal> amountColumn;
+    @FXML
+    private TableColumn<Transaction, String> descriptionColumn;
+
+    @FXML
+    private TextField amountField;
+    @FXML
+    private ComboBox<TransactionType> typeComboBox;
+    @FXML
+    private ComboBox<Category> categoryComboBox;
+    @FXML
+    private DatePicker datePicker;
+    @FXML
+    private TextField descriptionField;
+    @FXML
+    private Button addTransaction;
+
+    @FXML
+    public void initialize() {
+        dateColumn.setCellValueFactory(new PropertyValueFactory<>("transactionDate"));
+        typeColumn.setCellValueFactory(new PropertyValueFactory<>("transactionType"));
+        categoryColumn.setCellValueFactory(new PropertyValueFactory<>("transactionCategory"));
+        amountColumn.setCellValueFactory(new PropertyValueFactory<>("amount"));
+        descriptionColumn.setCellValueFactory(new PropertyValueFactory<>("description"));
+
+        typeComboBox.setItems(FXCollections.observableArrayList(TransactionType.values()));
+        categoryComboBox.setItems(FXCollections.observableArrayList(Category.values()));
+        datePicker.setValue(LocalDate.now());
+    }
+
     public void setAccount(Account account) {
         this.currAccount = account;
+        loadTransactions();
     }
 
     public void loadTransactions() {
+        if (this.currAccount == null) {
+            return;
+        }
         List<Transaction> transactions = transactionDAO.findByAccountId(this.currAccount.getAccountId());
-        // set the table view to display the transactions
+        transactionsTable.setItems(FXCollections.observableArrayList(transactions));
+    }
+
+    @FXML
+    private void handleAddTransaction() {
+        String amountText = amountField.getText().trim();
+        TransactionType type = typeComboBox.getValue();
+        Category category = categoryComboBox.getValue();
+        LocalDate date = datePicker.getValue();
+        String description = descriptionField.getText().trim();
+
+        if (amountText.isEmpty() || type == null || category == null || date == null) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Completeaza toate campurile!");
+            alert.showAndWait();
+            return;
+        }
+
+        BigDecimal amount;
+        try {
+            amount = new BigDecimal(amountText);
+        } catch (NumberFormatException e) {
+            Alert alert = new Alert(Alert.AlertType.WARNING);
+            alert.setTitle("Error");
+            alert.setHeaderText(null);
+            alert.setContentText("Suma invalida!");
+            alert.showAndWait();
+            return;
+        }
+
+        Transaction t = Transaction.builder()
+                .transactionId(UUID.randomUUID())
+                .accountId(currAccount.getAccountId())
+                .amount(amount)
+                .transactionType(type)
+                .transactionCategory(category)
+                .transactionDate(date)
+                .description(description)
+                .build();
+
+        transactionDAO.save(t);
+        loadTransactions();
+
+        amountField.clear();
+        descriptionField.clear();
     }
 }
