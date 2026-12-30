@@ -1,0 +1,31 @@
+.chart-pie-label {
+    -fx-fill: #FFFFFF;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.chart-pie-label-line {
+    -fx-stroke: #3BB8BA;
+    -fx-fill: #3BB8BA;
+}
+
+.chart-legend {
+    -fx-background-color: transparent;
+}
+
+.chart-legend-item {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 13px;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #FFFFFF;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #0A1F1F;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #37A9A9;
+}

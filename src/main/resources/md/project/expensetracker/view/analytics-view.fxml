@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane prefHeight="650.0" prefWidth="1050.0" style="-fx-background-color: #131614;" stylesheets="@style.css" xmlns="http://javafx.com/javafx/17.0.12" xmlns:fx="http://javafx.com/fxml/1" fx:controller="md.project.expensetracker.controller.AnalyticsController">
+
+    <top>
+        <HBox alignment="CENTER_LEFT" spacing="20.0" style="-fx-background-color: #0A1F1F; -fx-padding: 15 25;">
+            <Label text="ExpenseTracker" textFill="#3BB8BA">
+                <font>
+                    <Font name="System Bold" size="22.0" />
+                </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <ComboBox fx:id="monthComboBox" prefWidth="150.0" promptText="Select month"
+                      style="-fx-background-color: #131614; -fx-border-color: #37A9A9; -fx-border-radius: 5;" />
+            <Button mnemonicParsing="false" onAction="#goBack" style="-fx-background-color: transparent; -fx-border-color: #37A9A9; -fx-border-radius: 5; -fx-text-fill: #3BB8BA; -fx-padding: 5 14;" text="Back">
+                <cursor>
+                    <Cursor fx:constant="HAND" />
+                </cursor>
+            </Button>
+        </HBox>
+    </top>
+
+    <center>
+        <VBox spacing="20.0">
+            <padding>
+                <Insets bottom="25.0" left="25.0" right="25.0" top="25.0" />
+            </padding>
+            <HBox spacing="18.0">
+                <VBox spacing="6.0" style="-fx-background-color: #0A1F1F; -fx-background-radius: 8; -fx-border-color: #1E3A3A; -fx-border-radius: 8; -fx-padding: 18;" HBox.hgrow="ALWAYS">
+                    <Label text="Current Balance" textFill="#6B7B7B">
+                        <font>
+                            <Font size="13.0" />
+                        </font>
+                    </Label>
+                    <Label fx:id="balanceLabel" text="0.00" textFill="#3BB8BA">
+                        <font>
+                            <Font name="System Bold" size="24.0" />
+                        </font>
+                    </Label>
+                </VBox>
+
+                <VBox spacing="6.0" style="-fx-background-color: #0A1F1F; -fx-background-radius: 8; -fx-border-color: #1E3A3A; -fx-border-radius: 8; -fx-padding: 18;" HBox.hgrow="ALWAYS">
+                    <Label text="Total Income" textFill="#6B7B7B">
+                        <font>
+                            <Font size="13.0" />
+                        </font>
+                    </Label>
+                    <Label fx:id="incomeLabel" text="0.00" textFill="#4ADE80">
+                        <font>
+                            <Font name="System Bold" size="24.0" />
+                        </font>
+                    </Label>
+                </VBox>
+
+                <VBox spacing="6.0" style="-fx-background-color: #0A1F1F; -fx-background-radius: 8; -fx-border-color: #1E3A3A; -fx-border-radius: 8; -fx-padding: 18;" HBox.hgrow="ALWAYS">
+                    <Label text="Total Expenses" textFill="#6B7B7B">
+                        <font>
+                            <Font size="13.0" />
+                        </font>
+                    </Label>
+                    <Label fx:id="expenseLabel" text="0.00" textFill="#F87171">
+                        <font>
+                            <Font name="System Bold" size="24.0" />
+                        </font>
+                    </Label>
+                </VBox>
+            </HBox>
+
+            <VBox spacing="10.0" style="-fx-background-color: #0A1F1F; -fx-background-radius: 8; -fx-border-color: #1E3A3A; -fx-border-radius: 8; -fx-padding: 20;" VBox.vgrow="ALWAYS">
+                <Label fx:id="monthTitleLabel" textFill="#3BB8BA">
+                    <font>
+                        <Font name="System Bold" size="16.0" />
+                    </font>
+                </Label>
+                <PieChart fx:id="expensesPieChart" VBox.vgrow="ALWAYS" legendVisible="false"/>
+            </VBox>
+        </VBox>
+    </center>
+</BorderPane>

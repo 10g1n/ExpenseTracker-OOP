@@ -6,6 +6,7 @@ import md.project.expensetracker.model.TransactionType;
 import md.project.expensetracker.service.TransactionService;
 
 import java.math.BigDecimal;
+import java.time.YearMonth;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -61,5 +62,20 @@ public class TransactionServiceImpl implements TransactionService {
         }
 
         return expenseByCategory;
+    }
+
+    @Override
+    public List<Transaction> getCurrentMonthTransactions(List<Transaction> transactions) {
+        YearMonth currentMonth = YearMonth.now();
+        return transactions.stream()
+                .filter(t -> YearMonth.from(t.getTransactionDate()).equals(currentMonth))
+                .toList();
+    }
+
+    @Override
+    public List<Transaction> getTransactionsByMonth(List<Transaction> transactions, YearMonth month) {
+        return transactions.stream()
+                .filter(t -> YearMonth.from(t.getTransactionDate()).equals(month))
+                .toList();
     }
 }
